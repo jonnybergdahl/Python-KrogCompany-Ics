@@ -1,31 +1,59 @@
 [build-system]
-requires = ["setuptools>=68.0", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "krog_company_ics"
-version = "0.1.0"
-description = "A Python library that screen scrapes Krog&Co's calendar page to create an ICS file."
+name = "krogoco-calendar"
+dynamic = ["version"]
+description = "Scrapes Krog & Co's calendar pages and turns them into iCalendar (ICS) files"
 readme = "README.md"
-license = {text = "MIT"}
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Jonny Bergdahl", email = "github@bergdahl.it" },
+]
+keywords = ["krogoco", "krog & co", "calendar", "ics", "icalendar", "scraper"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Natural Language :: Swedish",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Utilities",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
 dependencies = [
     "beautifulsoup4",
     "icalendar",
     "requests",
 ]
-authors = [
-    {name = "Jonny Bergdahl"},
-]
 
 [project.optional-dependencies]
 dev = [
-    "pytest",
+    "pytest>=7",
     "responses",
+    "sphinx>=7",
+    "sphinx-rtd-theme>=2",
+    "build",
+    "twine>=6.1",
+    "trove-classifiers",
 ]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
+[project.urls]
+Github = "https://github.com/jonnybergdahl/Python-krogoco-calendar"
+Documentation = "https://jonnybergdahl.github.io/krogoco-calendar/"
+
+[tool.setuptools.dynamic]
+version = { attr = "krogoco_calendar.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

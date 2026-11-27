@@ -208,3 +208,7 @@ __marimo__/
 
 .idea/
 .claude/
+
+# Docs
+html/
+docs/README.rst

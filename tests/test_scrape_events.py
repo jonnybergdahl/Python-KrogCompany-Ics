@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from krog_company_ics import KrogocoIcs
+from krogoco_calendar import KrogocoIcs
 
 FIXTURES = Path(__file__).parent / "fixtures"
 CALENDAR_HTML = (FIXTURES / "calendar.html").read_text(encoding="utf-8")
@@ -23,7 +23,7 @@ def events():
     )
     with (
         patch.object(scraper, "_fetch_html", return_value=CALENDAR_HTML),
-        patch("krog_company_ics.krogoco_ics.date") as mock_date,
+        patch("krogoco_calendar.krogoco_ics.date") as mock_date,
     ):
         mock_date.today.return_value = FAKE_TODAY
         mock_date.side_effect = lambda *args, **kw: date(*args, **kw)
@@ -122,7 +122,7 @@ def _scrape_with_blacklist(blacklist):
     )
     with (
         patch.object(scraper, "_fetch_html", return_value=CALENDAR_HTML),
-        patch("krog_company_ics.krogoco_ics.date") as mock_date,
+        patch("krogoco_calendar.krogoco_ics.date") as mock_date,
     ):
         mock_date.today.return_value = FAKE_TODAY
         mock_date.side_effect = lambda *args, **kw: date(*args, **kw)
@@ -205,7 +205,7 @@ def test_duplicate_events_are_removed():
     )
     with (
         patch.object(scraper, "_fetch_html", return_value=DUPLICATE_HTML),
-        patch("krog_company_ics.krogoco_ics.date") as mock_date,
+        patch("krogoco_calendar.krogoco_ics.date") as mock_date,
     ):
         mock_date.today.return_value = FAKE_TODAY
         mock_date.side_effect = lambda *args, **kw: date(*args, **kw)

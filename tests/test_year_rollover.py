@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from krog_company_ics import KrogocoIcs
+from krogoco_calendar import KrogocoIcs
 
 FIXTURES = Path(__file__).parent / "fixtures"
 ROLLOVER_HTML = (FIXTURES / "calendar_year_rollover.html").read_text(encoding="utf-8")
@@ -20,7 +20,7 @@ def _scrape_rollover(months):
     )
     with (
         patch.object(scraper, "_fetch_html", return_value=ROLLOVER_HTML),
-        patch("krog_company_ics.krogoco_ics.date") as mock_date,
+        patch("krogoco_calendar.krogoco_ics.date") as mock_date,
     ):
         mock_date.today.return_value = ROLLOVER_TODAY
         mock_date.side_effect = lambda *args, **kw: date(*args, **kw)

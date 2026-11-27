@@ -73,6 +73,8 @@ def _parse_time_range(text: str) -> tuple[str | None, str | None, bool]:
 
     * Full range: ``"19:00-23:00"`` or ``"19.00-23.00"``
     * Short range: ``"Kl.12-17"``
+    * Bare hour range: ``"Sliver nattklubb 22-03"`` (an end hour before
+      the start hour means past midnight)
     * Single time: ``"Kl.17.00"`` or ``"Från 21:00"``
     * Time with age/end hint: ``"Kl.22.00, 23+"`` (interpreted as
       22:00–23:00)
@@ -91,6 +93,17 @@ def _parse_time_range(text: str) -> tuple[str | None, str | None, bool]:
     m = re.search(r"[Kk]l\.?\s*(\d{1,2})\s*[-–]\s*(\d{1,2})(?!\d|[.:/])", text)
     if m:
         return f"{int(m.group(1)):02d}:00", f"{int(m.group(2)):02d}:00", False
+
+    # Bare hour range without "Kl": "Sliver nattklubb 22-03". Not part of a
+    # longer number, time or date ("22.00", "18-21/4"), and not an age span
+    # ("18-20 år"). Both numbers must be valid hours.
+    for m in re.finditer(
+        r"(?<![\d.:/\-–])(\d{1,2})\s*[-–]\s*(\d{1,2})(?![\d.:/\-–])(?!\s*år\b)",
+        text,
+    ):
+        start_h, end_h = int(m.group(1)), int(m.group(2))
+        if start_h <= 24 and end_h <= 24 and start_h != end_h:
+            return f"{start_h % 24:02d}:00", f"{end_h % 24:02d}:00", False
 
     # Time followed by "NN+" hint: "Kl.22.00, 23+" → 22:00-23:00
     m = re.search(r"(\d{1,2}[.:]\d{2})\s*,\s*(\d{1,2})\+", text)
